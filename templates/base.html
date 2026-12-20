@@ -52,7 +52,6 @@
                         My Account
                     </a>
 
-                    <!-- Logout with CSRF Protection -->
                     <form action="/logout" method="POST">
 
                         <input
@@ -86,7 +85,6 @@
     <!-- Main Content -->
     <main>
         {% block content %}
-
         {% endblock %}
     </main>
 
@@ -115,15 +113,25 @@
                     <a href="/" aria-label="Home">
                         <i class="fa-solid fa-house"></i>
                     </a>
+
                     <a href="/products" aria-label="Marketplace">
                         <i class="fa-solid fa-store"></i>
                     </a>
+
                     <a href="/about" aria-label="About">
                         <i class="fa-solid fa-circle-info"></i>
+                    </a>
+
+                    <a href="https://github.com/20041104-kishan/CampusCart"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="GitHub Repository">
+                        <i class="fa-brands fa-github"></i>
                     </a>
                 </div>
 
             </div>
+
 
             <!-- Quick Links -->
             <div class="footer-links">
@@ -137,6 +145,7 @@
 
             </div>
 
+
             <!-- Marketplace -->
             <div class="footer-links">
 
@@ -148,6 +157,7 @@
                 <a href="/products?cat=Other">Other Items</a>
 
             </div>
+
 
             <!-- Information -->
             <div class="footer-info">
@@ -173,11 +183,17 @@
 
         </div>
 
+
+        <!-- Footer Bottom -->
         <div class="footer-bottom">
 
-            <p>© 2026 CampusCart. All rights reserved.</p>
+            <p>
+                © 2026 CampusCart. All rights reserved.
+            </p>
 
-            <p>Made for Students <span>♥</span></p>
+            <p>
+                Developed by <strong>Thevarajah Kirushangan</strong>
+            </p>
 
         </div>
 
