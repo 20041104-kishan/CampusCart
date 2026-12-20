@@ -107,9 +107,10 @@ async def signup(
         )
 
     existing_user = query(
-        "SELECT username FROM users WHERE username = ?",
-        (username,)
-    )
+    "SELECT username FROM users WHERE username = %s",
+    (username,)
+)
+    
 
     if existing_user:
 
@@ -129,7 +130,7 @@ async def signup(
         """
         INSERT INTO users
         (username, salt, password)
-        VALUES (?, ?, ?)
+        VALUES (%s, %s, %s)
         """,
         (username, salt, hashed_password)
     )
@@ -164,7 +165,7 @@ async def login(
         """
         SELECT username, salt, password
         FROM users
-        WHERE username = ?
+        WHERE username = %s
         """,
         (username,)
     )

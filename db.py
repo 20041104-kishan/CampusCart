@@ -1,45 +1,44 @@
+import os
 
-import sqlite3
-from pathlib import Path
+import psycopg
+from psycopg.rows import dict_row
+from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "campuscart.db"
+load_dotenv()
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
 def get_connection():
-    connection = sqlite3.connect(DATABASE)
-    connection.row_factory = sqlite3.Row
-    return connection
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL environment variable is missing.")
+
+    return psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row
+    )
 
 
 def query(sql, parameters=()):
-    connection = get_connection()
-
-    try:
-        cursor = connection.execute(sql, parameters)
-        results = cursor.fetchall()
-        connection.commit()
-        return results
-    finally:
-        connection.close()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(sql, parameters)
+            return cursor.fetchall()
 
 
 def insert(sql, parameters=()):
-    connection = get_connection()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(sql, parameters)
 
-    try:
-        cursor = connection.execute(sql, parameters)
-        connection.commit()
-        return cursor.lastrowid
-    finally:
-        connection.close()
+            if cursor.description:
+                result = cursor.fetchone()
+                return result
+
+            return None
 
 
 def execute(sql, parameters=()):
-    connection = get_connection()
-
-    try:
-        connection.execute(sql, parameters)
-        connection.commit()
-    finally:
-        connection.close()
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(sql, parameters)
