@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CampusCart | Student Marketplace{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </span>
+                Campus<span>Cart</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/products" class="nav-link">Browse Products</a>
+                <a href="/about" class="nav-link">About Us</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                {% if user %}
+
+                    <a href="/add" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Sell Item
+                    </a>
+
+                    <a href="/dashboard" class="profile-link">
+                        <i class="fa-regular fa-user"></i>
+                        My Account
+                    </a>
+
+                    <!-- Logout with CSRF Protection -->
+                    <form action="/logout" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <button type="submit" class="logout-btn">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="/login" class="login-link">Log In</a>
+
+                    <a href="/signup" class="btn btn-primary">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+
+    <!-- PREMIUM EMERALD MIDNIGHT FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- Brand -->
+            <div class="footer-brand">
+
+                <a href="/" class="logo footer-logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </span>
+                    Campus<span>Cart</span>
+                </a>
+
+                <p>
+                    Your campus marketplace.
+                    Buy smart, sell easy and connect with students.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="/" aria-label="Home">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <a href="/products" aria-label="Marketplace">
+                        <i class="fa-solid fa-store"></i>
+                    </a>
+                    <a href="/about" aria-label="About">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+
+                <h4>Explore</h4>
+
+                <a href="/">Home</a>
+                <a href="/products">Browse Products</a>
+                <a href="/about">About Us</a>
+                <a href="/add">Start Selling</a>
+
+            </div>
+
+            <!-- Marketplace -->
+            <div class="footer-links">
+
+                <h4>Categories</h4>
+
+                <a href="/products?cat=Books">Books</a>
+                <a href="/products?cat=Electronics">Electronics</a>
+                <a href="/products?cat=Furniture">Furniture</a>
+                <a href="/products?cat=Other">Other Items</a>
+
+            </div>
+
+            <!-- Information -->
+            <div class="footer-info">
+
+                <h4>CampusCart</h4>
+
+                <p>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Built for Student Communities
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-handshake"></i>
+                    Buy, Sell & Connect
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Simple Student Marketplace
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 CampusCart. All rights reserved.</p>
+
+            <p>Made for Students <span>♥</span></p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="/static/js/script.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

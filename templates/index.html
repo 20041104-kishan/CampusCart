@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}CampusCart | Your Campus Marketplace{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            The Marketplace Made for Students
+        </div>
+
+        <h1>
+            Your Campus.<br>
+            Your Marketplace.<br>
+            <span>Your CampusCart.</span>
+        </h1>
+
+        <p>
+            Discover amazing deals, buy what you need, and sell what
+            you no longer use. Connect with fellow students and make
+            campus life easier.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/products" class="btn btn-primary">
+                Explore Marketplace
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/add" class="btn btn-outline">
+                <i class="fa-solid fa-plus"></i>
+                Start Selling
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+            alt="Student workspace"
+        >
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES SECTION -->
+<section class="section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Explore Categories</h2>
+            <p>Find exactly what you're looking for.</p>
+        </div>
+
+        <a href="/products" class="view-all">
+            View All <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <a href="/products?cat=Books" class="category-card">
+
+            <div class="category-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <h3>Books & Notes</h3>
+            <p>Study materials and textbooks</p>
+
+        </a>
+
+
+        <a href="/products?cat=Electronics" class="category-card">
+
+            <div class="category-icon">
+                <i class="fa-solid fa-laptop"></i>
+            </div>
+
+            <h3>Electronics</h3>
+            <p>Gadgets and accessories</p>
+
+        </a>
+
+
+        <a href="/products?cat=Furniture" class="category-card">
+
+            <div class="category-icon">
+                <i class="fa-solid fa-chair"></i>
+            </div>
+
+            <h3>Furniture</h3>
+            <p>Room and hostel essentials</p>
+
+        </a>
+
+
+        <a href="/products?cat=Other" class="category-card">
+
+            <div class="category-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h3>Other Items</h3>
+            <p>Discover something unique</p>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Recently Listed Items</h2>
+            <p>Discover the latest products from students.</p>
+        </div>
+
+        <a href="/products" class="view-all">
+            Explore All <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+<div class="product-grid">
+
+    {% for product in featured_products|default([]) %}
+
+    <div class="product-card">
+
+        <div class="product-image">
+
+            {% if product.has_photo %}
+            <img src="/photo/{{ product.id }}" alt="{{ product.title }}">
+            {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-image"></i>
+                <p>No image available</p>
+            </div>
+            {% endif %}
+
+            <span class="product-badge">
+                {{ product.condition }}
+            </span>
+
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">
+                <i class="fa-solid fa-tag"></i>
+                {{ product.category }}
+            </span>
+
+            <h3>
+                <a href="/product/{{ product.id }}" class="home-product-title">
+                    {{ product.title }}
+                </a>
+            </h3>
+
+            <div class="product-price">
+                <span>Rs</span> {{ "%.2f"|format(product.price) }}
+            </div>
+
+            <div class="product-meta">
+                <span>
+                    <i class="fa-regular fa-user"></i>
+                    {{ product.owner }}
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Student Seller
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i class="fa-solid fa-store"></i>
+        <h3>No Products Available Yet</h3>
+        <p>Be the first student to list a product!</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section how-it-works">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">SIMPLE PROCESS</span>
+            <h2>How CampusCart Works</h2>
+            <p>Buying and selling made simple.</p>
+        </div>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+
+            <div class="step-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <div class="step-number">01</div>
+
+            <h3>Create Your Account</h3>
+
+            <p>
+                Join CampusCart and become part of your
+                student marketplace community.
+            </p>
+
+            <span class="step-link">Get Started <i class="fa-solid fa-arrow-right"></i></span>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-icon">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+            <div class="step-number">02</div>
+
+            <h3>Find or List Products</h3>
+
+            <p>
+                Browse products or upload your own items
+                for other students to discover.
+            </p>
+
+            <span class="step-link">Explore Products <i class="fa-solid fa-arrow-right"></i></span>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-icon">
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+
+            <div class="step-number">03</div>
+
+            <h3>Connect & Trade</h3>
+
+            <p>
+                Contact sellers directly and make
+                buying and selling easier.
+            </p>
+
+            <span class="step-link">Start Trading <i class="fa-solid fa-arrow-right"></i></span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="section cta-section">
+
+    <div class="cta-container">
+
+        <div class="cta-icon">
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+        <span class="cta-label">SELL SMARTER</span>
+
+        <h2>Have Something to Sell?</h2>
+
+        <p>
+            Give your unused items a second life.
+            List your products and connect with students today.
+        </p>
+
+        <a href="/add" class="btn btn-primary cta-button">
+            Start Selling Today
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="cta-decoration cta-decoration-one"></div>
+        <div class="cta-decoration cta-decoration-two"></div>
+
+    </div>
+
+</section>
+
+{% endblock %}

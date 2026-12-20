@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Products | CampusCart{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-tag">CAMPUS MARKETPLACE</span>
+        <h1>Explore <span>Products</span></h1>
+        <p>Discover great deals and useful items from fellow students.</p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="container">
+
+        <form action="/products" method="GET" class="search-container">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search for books, electronics, furniture..."
+                value="{{ search_query }}"
+            >
+
+            <select name="cat">
+                <option value="">All Categories</option>
+                <option value="Books" {% if selected_category == "Books" %}selected{% endif %}>Books</option>
+                <option value="Electronics" {% if selected_category == "Electronics" %}selected{% endif %}>Electronics</option>
+                <option value="Furniture" {% if selected_category == "Furniture" %}selected{% endif %}>Furniture</option>
+                <option value="Other" {% if selected_category == "Other" %}selected{% endif %}>Other</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Search</button>
+
+        </form>
+
+        <div class="products-heading">
+            <div>
+                <h2>Available Products</h2>
+                <p>Find something useful for your campus life.</p>
+            </div>
+
+            {% if user %}
+                <a href="/add" class="btn btn-primary">+ Sell an Item</a>
+            {% endif %}
+        </div>
+
+        {% if products %}
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                <div class="product-card">
+
+                    <a href="/product/{{ product.id }}" class="product-image">
+
+                        {% if product.has_photo %}
+                            <img src="/photo/{{ product.id }}" alt="{{ product.title }}">
+                        {% else %}
+                            <div class="product-placeholder">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+                        {% endif %}
+
+                        <span class="condition-badge">
+                            {{ product.condition }}
+                        </span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            {{ product.category }}
+                        </span>
+
+                        <h3>
+                            <a href="/product/{{ product.id }}">
+                                {{ product.title }}
+                            </a>
+                        </h3>
+
+                        <p class="product-description">
+                            {{ product.description[:85] }}
+                            {% if product.description|length > 85 %}...{% endif %}
+                        </p>
+
+                        <div class="product-card-footer">
+                            <strong>Rs. {{ "%.2f"|format(product.price) }}</strong>
+                            <span>{{ product.owner }}</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>No products found</h3>
+                <p>Try another search or category. New products may be added soon!</p>
+
+                <a href="/products" class="btn btn-primary">
+                    View All Products
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

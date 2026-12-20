@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Sell an Item | CampusCart{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-tag">SELL ON CAMPUSCART</span>
+        <h1>List Your <span>Product</span></h1>
+        <p>Give your unused items a new home with fellow students.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="form-container">
+
+        <div class="form-heading">
+            <h2>Product Information</h2>
+            <p>Provide accurate details to help buyers understand your product.</p>
+        </div>
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form action="/add" method="POST" enctype="multipart/form-data">
+
+            <!-- CSRF Protection -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="title">Product Name *</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Scientific Calculator"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="price">Price (LKR) *</label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        placeholder="e.g. 2500"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Books">Books</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="condition">Product Condition *</label>
+                <select id="condition" name="condition" required>
+                    <option value="New">New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Used" selected>Used</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Product Description *</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe your product, its features and condition..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp Number</label>
+                <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    placeholder="e.g. 94771234567"
+                >
+                <small>Include your country code. Example: 94 for Sri Lanka.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Product Image</label>
+                <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+                <small>Accepted formats: JPG, PNG, WEBP. Maximum size: 2 MB.</small>
+            </div>
+
+            <div class="form-actions">
+                <a href="/products" class="btn btn-outline">Cancel</a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Publish Product
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

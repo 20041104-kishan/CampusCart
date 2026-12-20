@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | CampusCart{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-tag">MY ACCOUNT</span>
+        <h1>My <span>Dashboard</span></h1>
+        <p>Manage your products and track your marketplace activity.</p>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-welcome">
+            <div>
+                <h2>Hello, {{ user }} 👋</h2>
+                <p>Welcome to your CampusCart dashboard.</p>
+            </div>
+
+            <a href="/add" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Add New Product
+            </a>
+        </div>
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+                <div>
+                    <p>Total Listings</p>
+                    <h3>{{ total_listings }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-tag"></i>
+                </div>
+                <div>
+                    <p>Available</p>
+                    <h3>{{ available_listings }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Sold</p>
+                    <h3>{{ sold_listings }}</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-listings">
+
+            <div class="products-heading">
+                <div>
+                    <h2>My Products</h2>
+                    <p>Manage all the products you have listed.</p>
+                </div>
+            </div>
+
+            {% if my_products %}
+
+                <div class="product-grid">
+
+                    {% for product in my_products %}
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            {% if product.has_photo %}
+                                <img
+                                    src="/photo/{{ product.id }}"
+                                    alt="{{ product.title }}"
+                                >
+                            {% else %}
+                                <div class="product-placeholder">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </div>
+                            {% endif %}
+
+                            {% if product.sold %}
+                                <span class="condition-badge">Sold</span>
+                            {% else %}
+                                <span class="condition-badge">Available</span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                {{ product.category }}
+                            </span>
+
+                            <h3>{{ product.title }}</h3>
+
+                            <div class="product-card-footer">
+                                <strong>
+                                    Rs. {{ "%.2f"|format(product.price) }}
+                                </strong>
+                                <span>{{ product.condition }}</span>
+                            </div>
+
+                            <div class="dashboard-actions">
+
+                                {% if not product.sold %}
+
+                                    <form
+                                        action="/sold/{{ product.id }}"
+                                        method="POST"
+                                    >
+
+                                        <!-- CSRF Protection -->
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                                        <button type="submit" class="btn btn-primary">
+                                            Mark as Sold
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                                <form
+                                    action="/delete/{{ product.id }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this product?');"
+                                >
+
+                                    <!-- CSRF Protection -->
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                                    <button type="submit" class="btn btn-outline">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>You haven't listed any products yet.</h3>
+                    <p>Start selling your unused items to fellow students.</p>
+
+                    <a href="/add" class="btn btn-primary">
+                        List Your First Product
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

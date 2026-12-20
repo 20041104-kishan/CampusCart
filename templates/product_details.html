@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} | CampusCart{% endblock %}
+
+{% block content %}
+
+<section class="product-details-section">
+    <div class="container">
+
+        <a href="/products" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Products
+        </a>
+
+        <div class="product-details-card">
+
+            <div class="details-image">
+                {% if product.has_photo %}
+                    <img src="/photo/{{ product.id }}" alt="{{ product.title }}">
+                {% else %}
+                    <div class="product-placeholder">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="details-content">
+
+                <span class="product-category">{{ product.category }}</span>
+
+                <h1>{{ product.title }}</h1>
+
+                <h2 class="details-price">
+                    Rs. {{ "%.2f"|format(product.price) }}
+                </h2>
+
+                <div class="details-meta">
+                    <span>
+                        <i class="fa-solid fa-tag"></i>
+                        {{ product.condition }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-user"></i>
+                        {{ product.owner }}
+                    </span>
+                </div>
+
+                <div class="details-description">
+                    <h3>Product Description</h3>
+                    <p>{{ product.description or "No description provided." }}</p>
+                </div>
+
+                <div class="seller-contact">
+                    <h3>Interested in this product?</h3>
+                    <p>Contact the seller directly to discuss this item.</p>
+
+                    {% if product.whatsapp %}
+                        <a
+                            href="https://wa.me/{{ product.whatsapp }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Contact Seller
+                        </a>
+                    {% else %}
+                        <p class="contact-unavailable">
+                            Seller has not provided a WhatsApp number.
+                        </p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
